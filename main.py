@@ -1,4 +1,4 @@
-"""API inferensi Tebak Coretan.
+"""API inferensi Tebak Coretan, VERSI SEBELUM perbaikan (untuk demo "kok ngawur?").
 
 Endpoint:
   GET  /health   -> cek layanan hidup dan model termuat
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from PIL import Image, ImageOps
+from PIL import Image
 
 from ai_edge_litert.interpreter import Interpreter
 
@@ -60,19 +60,7 @@ def preprocess(raw: bytes) -> np.ndarray:
         img = Image.alpha_composite(bg, img)
     img = img.convert("L")
 
-    # >>> PERBAIKAN LIVE (Babak 2) ------------------------------------------
-    # Data Quick, Draw! = coretan PUTIH di latar HITAM, kanvas web kebalikannya.
-    img = ImageOps.invert(img)
-    # Quick, Draw! memusatkan coretan dan mengisi kotak, jadi kita crop lalu beri ruang.
-    box = img.getbbox()
-    if box:
-        img = img.crop(box)
-        side = max(img.size)
-        pad = int(side * 0.12)
-        square = Image.new("L", (side + 2 * pad, side + 2 * pad), 0)
-        square.paste(img, ((square.width - img.width) // 2, (square.height - img.height) // 2))
-        img = square
-    # <<< -----------------------------------------------------------------
+    # (Babak 2: perbaikan warna dan posisi coretan diketik di sini)
 
     img = img.resize((28, 28), Image.Resampling.LANCZOS)
     # Normalisasi 0-1 TIDAK di sini: sudah ada di dalam model (layer Rescaling).
