@@ -1,0 +1,5 @@
+varian/
+__pycache__/
+*.pyc
+.git
+.venv

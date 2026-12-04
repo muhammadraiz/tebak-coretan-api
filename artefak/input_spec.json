@@ -1,0 +1,18 @@
+{
+  "shape": [
+    28,
+    28,
+    1
+  ],
+  "dtype": "uint8",
+  "range": [
+    0,
+    255
+  ],
+  "warna": "coretan putih (255) di latar hitam (0)",
+  "normalisasi": "sudah di dalam model (Rescaling 1/255)",
+  "berkas_server": "model.tflite (dijalankan dengan ai-edge-litert)",
+  "sumber_data": "Quick, Draw! oleh Google, CC BY 4.0",
+  "akurasi_validasi": 0.944,
+  "tensorflow": "2.21.0"
+}
